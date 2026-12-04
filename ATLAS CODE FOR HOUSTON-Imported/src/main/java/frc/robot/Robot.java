@@ -37,11 +37,6 @@ public class Robot extends TimedRobot {
 
   private final int XBOX_DRV_PORT = 0;
 
-  public static final int DPAD_UP = 0;
-  public static final int DPAD_DN = 180;
-  public static final int DPAD_LT = 270;
-  public static final int DPAD_RT = 90;
-
   // ---------------------------------------------------------------------------------------------
   // Mechanisms
   // ---------------------------------------------------------------------------------------------
@@ -143,8 +138,7 @@ public class Robot extends TimedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-    drivetrain.cmdProcSwerve(xboxDrv.getLeftX(), xboxDrv.getLeftY(), xboxDrv.getRightX(), navX.getAngle(),
-        xboxDrv.getRightTriggerAxis());
+    drivetrain.cmdProcSwerve(xboxDrv.getLeftX(), xboxDrv.getLeftY(), xboxDrv.getRightX(), navX.getAngle());
 
     if (xboxDrv.getStartButtonPressed()) {
       zeroGyro();

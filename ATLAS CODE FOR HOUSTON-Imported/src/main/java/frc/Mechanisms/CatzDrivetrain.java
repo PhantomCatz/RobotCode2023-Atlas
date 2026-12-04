@@ -50,9 +50,9 @@ public class CatzDrivetrain {
         // on boot.
     }
 
-    public void cmdProcSwerve(double leftJoyX, double leftJoyY, double rightJoyX, double navXAngle, double pwrMode) {
+    public void cmdProcSwerve(double leftJoyX, double leftJoyY, double rightJoyX, double navXAngle) {
         steerAngle = calcJoystickAngle(leftJoyX, leftJoyY);
-        drivePower = Math.hypot(leftJoyX, leftJoyY); // Removed * 5 so PercentOutput scales correctly [0.0 to 1.0]
+        drivePower = Math.hypot(-leftJoyX, leftJoyY); // Removed * 5 so PercentOutput scales correctly [0.0 to 1.0]
         turnPower = rightJoyX;
 
         gyroAngle = navXAngle;
@@ -72,9 +72,9 @@ public class CatzDrivetrain {
     }
 
     public void drive(double joystickAngle, double joystickPower, double gyroAngle) {
-        LT_FRNT_MODULE.setWheelAngle(joystickAngle, gyroAngle);
-        LT_BACK_MODULE.setWheelAngle(joystickAngle, gyroAngle);
-        RT_FRNT_MODULE.setWheelAngle(joystickAngle, gyroAngle);
+        LT_FRNT_MODULE.setWheelAngle(joystickAngle+270, gyroAngle);
+        LT_BACK_MODULE.setWheelAngle(joystickAngle+90, gyroAngle);
+        RT_FRNT_MODULE.setWheelAngle(joystickAngle+90, gyroAngle);
         RT_BACK_MODULE.setWheelAngle(joystickAngle, gyroAngle);
 
         setDrivePower(joystickPower);
@@ -85,12 +85,12 @@ public class CatzDrivetrain {
         LT_FRNT_MODULE.setWheelAngle(-45.0, NOT_FIELD_RELATIVE);
         LT_BACK_MODULE.setWheelAngle(45.0, NOT_FIELD_RELATIVE);
         RT_FRNT_MODULE.setWheelAngle(-135.0, NOT_FIELD_RELATIVE);
-        RT_BACK_MODULE.setWheelAngle(135.0, NOT_FIELD_RELATIVE);
+        RT_BACK_MODULE.setWheelAngle(-135.0, NOT_FIELD_RELATIVE);
 
-        LT_FRNT_MODULE.setDrivePower(pwr);
+        LT_FRNT_MODULE.setDrivePower(-pwr);
         LT_BACK_MODULE.setDrivePower(pwr);
         RT_FRNT_MODULE.setDrivePower(pwr);
-        RT_BACK_MODULE.setDrivePower(pwr);
+        RT_BACK_MODULE.setDrivePower(-pwr);
     }
 
     public void translateTurn(double joystickAngle, double translatePower, double turnPercentage, double gyroAngle) {
@@ -98,32 +98,32 @@ public class CatzDrivetrain {
 
         if (Math.abs(closestAngle(joystickAngle, 0.0 - gyroAngle)) <= 45.0) {
             front = 1.0;
-            LT_FRNT_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
-            RT_FRNT_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
+            LT_FRNT_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
+            RT_FRNT_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
 
-            LT_BACK_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
+            LT_BACK_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
             RT_BACK_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
         } else if (Math.abs(closestAngle(joystickAngle, 90.0 - gyroAngle)) < 45.0) {
             front = 2.0;
-            LT_FRNT_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
-            LT_BACK_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
+            LT_FRNT_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
+            LT_BACK_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
 
-            RT_FRNT_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
+            RT_FRNT_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
             RT_BACK_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
         } else if (Math.abs(closestAngle(joystickAngle, 180.0 - gyroAngle)) <= 45.0) {
             front = 3.0;
-            LT_BACK_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
+            LT_BACK_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
             RT_BACK_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
 
-            LT_FRNT_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
-            RT_FRNT_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
+            LT_FRNT_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
+            RT_FRNT_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
         } else if (Math.abs(closestAngle(joystickAngle, -90.0 - gyroAngle)) < 45.0) {
             front = 4.0;
-            RT_FRNT_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
+            RT_FRNT_MODULE.setWheelAngle(joystickAngle+90 + turnAngle, gyroAngle);
             RT_BACK_MODULE.setWheelAngle(joystickAngle + turnAngle, gyroAngle);
 
-            LT_FRNT_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
-            RT_BACK_MODULE.setWheelAngle(joystickAngle - turnAngle, gyroAngle);
+            LT_FRNT_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
+            RT_BACK_MODULE.setWheelAngle(joystickAngle+90 - turnAngle, gyroAngle);
         }
 
         LT_FRNT_MODULE.setDrivePower(translatePower);
